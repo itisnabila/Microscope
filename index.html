@@ -6,85 +6,67 @@
 <title>Microscope Like a Pro</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f4f7fa;
-    padding: clamp(16px, 4vw, 40px);
-}
-
-.container {
-    max-width: 1200px;
-    margin: auto;
-}
-
-h1 {
-    text-align: center;
-    color: #1b4332;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #555;
-    margin-bottom: 40px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-.card {
-    background: white;
-    border: 1px solid #dce5df;
-    border-radius: 12px;
-    padding: clamp(16px, 3vw, 25px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.module-meta { display: flex; align-items: center; justify-content: space-between; color: #52796f; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
-.topic-icon { font-size: 24px; color: #2d6a4f; }
-.card h2 { color: #1b4332; font-size: 22px; }
-.description { color: #666; font-size: 15px; line-height: 1.5; }
-.steps { margin-top: auto; padding-top: 14px; border-top: 1px solid #e5e7eb; }
-.activity { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 8px; text-decoration: none; transition: background .2s; }
-.activity svg { flex-shrink: 0; }
-.activity strong, .activity small { display: block; }
-.activity small { font-size: 12px; line-height: 1.5; margin-top: 4px; }
-.activity .chevron { margin-left: auto; font-size: 24px; }
-.explore { background: #e8f3ec; color: #1b4332; }
-.explore:hover { background: #d7eadf; }
-.recall { background: #2d6a4f; color: white; }
-.recall:hover { background: #1b4332; }
-.activity:focus-visible { outline: 3px solid #1b4332; outline-offset: 3px; }
-.sequence { text-align: center; color: #52796f; padding: 5px; }
-@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-
-footer {
-    text-align: center;
-    margin-top: 40px;
-    color: #777;
-}
+:root { --bg:#eef3ef; --ink:#193e32; --green:#2d6a4f; --soft:#e3efe6; --muted:#52796f; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; padding:clamp(16px,4vw,48px); }
+.container { max-width:1040px; margin:auto; }
+.hero { text-align:center; padding:24px 0 30px; border-bottom:1px solid #c8d5cf; }
+.brand-icon { display:grid; place-items:center; width:56px; height:56px; border-radius:14px; background:var(--green); color:white; margin:0 auto 18px; }
+.brand-icon svg { width:34px; height:34px; }
+.eyebrow { color:var(--muted); font-size:12px; font-weight:700; letter-spacing:1.5px; }
+h1 { font-size:clamp(28px,5vw,48px); line-height:1.15; letter-spacing:-.035em; margin:12px 0; }
+.subtitle { color:var(--green); font-weight:650; font-size:clamp(16px,2vw,20px); }
+.intro { color:#505c55; max-width:560px; margin:14px auto 26px; line-height:1.6; }
+.overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:480px; margin:auto; }
+.overview div { display:flex; flex-direction:column; align-items:center; gap:6px; padding:4px; }
+.overview div+div { border-left:1px solid #c8d5cf; }
+.overview strong { font-size:25px; line-height:32px; height:32px; display:grid; place-items:center; }
+.overview span { font-size:13px; color:var(--muted); }
+.section-title { font-size:22px; margin:26px 0 16px; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.card { background:white; border:1px solid #dce5df; border-radius:16px; padding:clamp(16px,3vw,26px); box-shadow:0 3px 12px #193e3208; display:flex; flex-direction:column; gap:12px; }
+.module-meta { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:1px; }
+.topic-icon { display:grid; place-items:center; width:40px; height:40px; border-radius:10px; background:var(--soft); color:var(--green); }
+.card h2 { font-size:clamp(19px,2.5vw,23px); line-height:1.3; letter-spacing:-.02em; }
+.description { color:#505c55; font-size:14px; line-height:1.5; }
+.steps { margin-top:auto; padding-top:16px; border-top:1px solid #e5e7eb; }
+.activity { display:flex; align-items:center; gap:12px; padding:14px; border-radius:10px; text-decoration:none; transition:background .2s; }
+.activity svg { flex-shrink:0; }
+.activity strong,.activity small { display:block; }
+.activity small { font-size:12px; line-height:1.5; margin-top:4px; }
+.chevron { margin-left:auto; font-size:24px; }
+.explore { background:var(--soft); color:var(--ink); }
+.explore:hover { background:#d4e6d9; }
+.recall { background:var(--green); color:white; }
+.recall:hover { background:var(--ink); }
+.activity:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+.sequence { text-align:center; color:var(--muted); padding:6px; }
+footer { text-align:center; border-top:1px solid #c8d5cf; margin-top:32px; padding-top:20px; color:var(--muted); font-size:13px; }
+@media(max-width:640px) { .grid { grid-template-columns:minmax(0,1fr); } }
+@media(prefers-reduced-motion:reduce) { .activity { transition:none; } }
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <h1>🔬 Microscope Like a Pro</h1>
-    <p class="subtitle">Explore. Recall. Reinforce.</p>
+    <header class="hero">
+        <div class="brand-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h14M9 21v-3m-3-5h8M9 3l4 2-4 8-4-2zM12 7l3 2M14 10a6 6 0 0 1-2 11"/></svg></div>
+        <p class="eyebrow">INTERACTIVE BIOLOGY LEARNING</p>
+        <h1>Microscope Like a Pro</h1>
+        <p class="subtitle">Explore. Recall. Reinforce.</p>
+        <p class="intro">Discover microscope structures and their functions through interactive learning and recall exercises.</p>
+        <div class="overview">
+            <div><strong>4</strong><span>Modules</span></div>
+            <div><strong>8</strong><span>Activities</span></div>
+            <div><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></strong><span>Self-paced</span></div>
+        </div>
+    </header>
+    <h2 class="section-title">Learning modules</h2>
 
     <div class="grid">
         <section class="card">
-            <div class="module-meta"><span>MODULE 01</span><span aria-hidden="true" class="topic-icon">◎</span></div>
+            <div class="module-meta"><span>MODULE 01</span><span class="topic-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="4"/></svg></span></div>
             <h2>Lenses &amp; Focusing</h2>
             <p class="description">Lenses, nosepiece and focusing knobs</p>
             <div class="steps">
@@ -94,7 +76,7 @@ footer {
             </div>
         </section>
         <section class="card">
-            <div class="module-meta"><span>MODULE 02</span><span aria-hidden="true" class="topic-icon">↔</span></div>
+            <div class="module-meta"><span>MODULE 02</span><span class="topic-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4M12 3v18m-4-14 4-4 4 4m-8 10 4 4 4-4"/></svg></span></div>
             <h2>Stage &amp; Slide Control</h2>
             <p class="description">Stage, slide clips and adjustment knob</p>
             <div class="steps">
@@ -104,7 +86,7 @@ footer {
             </div>
         </section>
         <section class="card">
-            <div class="module-meta"><span>MODULE 03</span><span aria-hidden="true" class="topic-icon">☀</span></div>
+            <div class="module-meta"><span>MODULE 03</span><span class="topic-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span></div>
             <h2>Illumination System</h2>
             <p class="description">Light controls, diaphragm and condenser</p>
             <div class="steps">
@@ -114,7 +96,7 @@ footer {
             </div>
         </section>
         <section class="card">
-            <div class="module-meta"><span>MODULE 04</span><span aria-hidden="true" class="topic-icon">🔬</span></div>
+            <div class="module-meta"><span>MODULE 04</span><span class="topic-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h14M9 21v-3m-3-5h8M9 3l4 2-4 8-4-2zM12 7l3 2M14 10a6 6 0 0 1-2 11"/></svg></span></div>
             <h2>Body &amp; Support</h2>
             <p class="description">Body tube, body arm and base</p>
             <div class="steps">
@@ -127,7 +109,7 @@ footer {
 
 
     <footer>
-        © 2026 Microscope Like a Pro
+        Microscope Like a Pro · 2026
     </footer>
 </div>
 
