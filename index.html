@@ -15,7 +15,7 @@
 
 body {
     background: #f4f7fa;
-    padding: 40px;
+    padding: clamp(16px, 4vw, 40px);
 }
 
 .container {
@@ -37,7 +37,7 @@ h1 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 20px;
 }
 
@@ -87,6 +87,8 @@ footer {
 <div class="container">
     <h1>🔬 Microscope Like a Pro</h1>
     <p class="subtitle">Explore. Recall. Reinforce.</p>
+
+    <div class="grid">
 
 <div class="card">
     <h2>Activity 1</h2>
