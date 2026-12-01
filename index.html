@@ -44,24 +44,39 @@ h1 { font-size:clamp(28px,5vw,48px); line-height:1.15; letter-spacing:-.035em; m
 footer { text-align:center; border-top:1px solid #c8d5cf; margin-top:32px; padding-top:20px; color:var(--muted); font-size:13px; }
 @media(max-width:640px) { .grid { grid-template-columns:minmax(0,1fr); } }
 @media(prefers-reduced-motion:reduce) { .activity { transition:none; } }
+
+body { background:#f5f7f6; padding:0 16px 24px; }
+.hero { display:flex; align-items:center; gap:14px; text-align:left; padding:18px 0; }
+.brand-icon { margin:0; width:44px; height:44px; flex-shrink:0; }
+.brand-icon svg { width:28px; height:28px; }
+h1 { font-size:clamp(19px,3vw,27px); margin:0 0 3px; }
+.subtitle { font-size:14px; }
+.welcome { padding:28px 0 20px; }
+.welcome h2 { font-size:clamp(24px,4vw,34px); line-height:1.2; margin-bottom:10px; }
+.welcome p,.start p { color:#52615b; line-height:1.5; }
+.facts { font-size:14px; margin-top:10px; }
+.start { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:clamp(18px,3vw,28px); background:#e7f1e9; border:1px solid #dce5df; border-radius:14px; }
+.start .eyebrow { color:#2d6a4f; margin-bottom:8px; }
+.start h2 { font-size:clamp(19px,3vw,24px); margin-bottom:6px; }
+.primary { display:inline-flex; align-items:center; justify-content:center; gap:18px; background:#087c42; color:white; font-weight:700; padding:15px 24px; border-radius:8px; text-decoration:none; min-height:48px; flex-shrink:0; }
+.primary:hover { background:#065f34; }
+.primary:focus-visible { outline:3px solid #193e32; outline-offset:3px; }
+.card { box-shadow:none; }
+.activity.explore,.activity.recall { background:#f7f9f7; color:#193e32; border:1px solid #dce5df; min-height:64px; }
+.activity.explore:hover,.activity.recall:hover { background:#e3efe6; border-color:#2d6a4f; }
+.activity svg,.chevron { color:#176b43; }
+.sequence { padding:3px; }
+@media(max-width:640px) { .start { align-items:stretch; flex-direction:column; } .primary { width:100%; } .welcome { padding-top:22px; } }
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <header class="hero">
-        <div class="brand-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h14M9 21v-3m-3-5h8M9 3l4 2-4 8-4-2zM12 7l3 2M14 10a6 6 0 0 1-2 11"/></svg></div>
-        <p class="eyebrow">INTERACTIVE BIOLOGY LEARNING</p>
-        <h1>Microscope Like a Pro</h1>
-        <p class="subtitle">Explore. Recall. Reinforce.</p>
-        <p class="intro">Discover microscope structures and their functions through interactive learning and recall exercises.</p>
-        <div class="overview">
-            <div><strong>4</strong><span>Modules</span></div>
-            <div><strong>8</strong><span>Activities</span></div>
-            <div><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></strong><span>Self-paced</span></div>
-        </div>
-    </header>
+    <header class="hero"><div class="brand-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h14M9 21v-3m-3-5h8M9 3l4 2-4 8-4-2zM12 7l3 2M14 10a6 6 0 0 1-2 11"/></svg></div><div><h1>Microscope Like a Pro</h1><p class="subtitle">Explore. Recall. Reinforce.</p></div></header>
+    <main>
+    <section class="welcome"><h2>Let's explore the microscope</h2><p>Discover microscope structures and their functions through interactive learning and recall exercises.</p><p class="facts">4 modules · 8 interactive activities · Self-paced</p></section>
+    <section class="start"><div><p class="eyebrow">START HERE</p><h2>Explore: Lenses &amp; Focusing</h2><p>Module 1 · Interactive hotspots</p></div><a class="primary" href="1.html">Start Learning <span aria-hidden="true">→</span></a></section>
     <h2 class="section-title">Learning modules</h2>
 
     <div class="grid">
@@ -108,6 +123,7 @@ footer { text-align:center; border-top:1px solid #c8d5cf; margin-top:32px; paddi
     </div>
 
 
+    </main>
     <footer>
         Microscope Like a Pro · 2026
     </footer>
