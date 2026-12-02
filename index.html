@@ -67,6 +67,10 @@ h1 { font-size:clamp(19px,3vw,27px); margin:0 0 3px; }
 .activity svg,.chevron { color:#176b43; }
 .sequence { padding:3px; }
 @media(max-width:640px) { .start { align-items:stretch; flex-direction:column; } .primary { width:100%; } .welcome { padding-top:22px; } }
+
+.journey{background:#193e32;color:white;border-radius:14px;padding:22px;margin-bottom:16px}.journey h2{font-size:20px}.journey-count{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:24px;font-weight:700}.journey progress{width:100%;height:14px;accent-color:#a8ddb5}.journey-note{font-size:13px;margin-top:8px;color:#e3efe6}.reset-dashboard{margin-top:12px;background:white;color:#193e32;border:1px solid #52796f;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;font:inherit}.activity-status{font-weight:650}.activity[data-next="true"]{border:2px solid #087c42}.module-progress{letter-spacing:0;margin-left:auto;margin-right:12px}.reset-dashboard:focus-visible{outline:3px solid #a8ddb5;outline-offset:3px}
+
+.primary[hidden]{display:none}
 </style>
 </head>
 
@@ -76,6 +80,7 @@ h1 { font-size:clamp(19px,3vw,27px); margin:0 0 3px; }
     <header class="hero"><div class="brand-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h14M9 21v-3m-3-5h8M9 3l4 2-4 8-4-2zM12 7l3 2M14 10a6 6 0 0 1-2 11"/></svg></div><div><h1>Microscope Like a Pro</h1><p class="subtitle">Explore. Recall. Reinforce.</p></div></header>
     <main>
     <section class="welcome"><h2>Let's explore the microscope</h2><p>Discover microscope structures and their functions through interactive learning and recall exercises.</p><p class="facts">4 modules · 8 interactive activities · Self-paced</p></section>
+    <section class="journey" aria-label="Your learning progress"><h2>Your learning journey</h2><div class="journey-count" aria-live="polite"><span id="journey-count">0/8 completed</span><span id="journey-percent">0%</span></div><progress id="journey-bar" max="8" value="0" aria-label="Activities completed"></progress><p class="journey-note" id="storage-note">Progress is saved on this browser only.</p><button class="reset-dashboard" id="dashboard-reset" type="button">Reset Progress</button></section>
     <section class="start"><div><p class="eyebrow">START HERE</p><h2>Explore: Lenses &amp; Focusing</h2><p>Module 1 · Interactive hotspots</p></div><a class="primary" href="1.html">Start Learning <span aria-hidden="true">→</span></a></section>
     <h2 class="section-title">Learning modules</h2>
 
@@ -129,5 +134,55 @@ h1 { font-size:clamp(19px,3vw,27px); margin:0 0 3px; }
     </footer>
 </div>
 
+<script>
+(function(){
+'use strict';
+const key='microscope-like-a-pro:progress:v1';
+const links=Array.from(document.querySelectorAll('.activity'));
+const cards=Array.from(document.querySelectorAll('.grid .card'));
+const start=document.querySelector('.start'), action=start.querySelector('.primary');
+const note=document.getElementById('storage-note');
+const defaults='Progress is saved on this browser only.';
+const status=a=>a&&a.completed===true?'Completed':a&&a.started===true?'In progress':'Not started';
+function render(){
+ let data={},ok=true;
+ try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))data=raw;else ok=false;}catch(e){ok=false;}
+ const states=links.map((_,i)=>status(data[String(i+1)]));
+ const count=states.filter(s=>s==='Completed').length;
+ const next=states.findIndex(s=>s!=='Completed');
+ document.getElementById('journey-count').textContent=count+'/8 completed';
+ document.getElementById('journey-percent').textContent=Math.round(count/8*100)+'%';
+ document.getElementById('journey-bar').value=count;
+ note.textContent=ok?defaults:'Saved progress unavailable in this browser.';
+ document.getElementById('dashboard-reset').disabled=!ok;
+ links.forEach((link,i)=>{
+  let label=link.querySelector('.activity-status');
+  if(!label){label=document.createElement('small');label.className='activity-status';link.querySelector('strong').parentElement.appendChild(label);}
+  label.textContent=states[i]+(i===next?' · Up next':'');
+  link.dataset.next=String(i===next);
+  link.setAttribute('aria-label',link.dataset.title+' — '+label.textContent);
+ });
+ cards.forEach((card,i)=>{
+  let label=card.querySelector('.module-progress');
+  if(!label){label=document.createElement('span');label.className='module-progress';card.querySelector('.topic-icon').before(label);}
+  label.textContent=states.slice(i*2,i*2+2).filter(s=>s==='Completed').length+'/2 completed';
+ });
+ const started=states.some(s=>s!=='Not started');
+ start.querySelector('.eyebrow').textContent=next<0?'LEARNING JOURNEY COMPLETE':started?'YOUR NEXT STEP':'START HERE';
+ start.querySelector('h2').textContent=next<0?'Congratulations! All eight activities completed.':links[next].dataset.title;
+ start.querySelector('div > p:last-child').textContent=next<0?'Revisit any activity below to reinforce your learning.':'Module '+(Math.floor(next/2)+1)+' · '+(next%2===0?'Interactive hotspots':'Drag and drop');
+ action.hidden=next<0;
+ if(next>=0){action.href=links[next].getAttribute('href');action.textContent=(started?'Resume Learning':'Start Learning')+' →';}
+}
+links.forEach(link=>link.dataset.title=link.getAttribute('aria-label'));
+document.getElementById('dashboard-reset').addEventListener('click',()=>{
+ if(!confirm('Reset all Microscope Like a Pro progress on this browser? This cannot be undone.'))return;
+ try{localStorage.removeItem(key);render();}catch(e){note.textContent='Unable to reset saved progress in this browser.';}
+});
+window.addEventListener('pageshow',render);
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)render();});
+render();
+})();
+</script>
 </body>
 </html>
