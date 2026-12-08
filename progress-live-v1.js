@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const key='microscope-like-a-pro:progress:v1', id=document.currentScript.dataset.activity, max=Number(document.currentScript.dataset.max), explore=Number(id)%2===1, cid=document.currentScript.dataset.cid;
+const key='microscope-like-a-pro:progress:v1', id=document.currentScript.dataset.activity, max=Number(document.currentScript.dataset.max), explore=/^[1357]$/.test(id), cid=document.currentScript.dataset.cid;
 let memory={}, storageOK=true, attached=false;
 function read(){try{const s=JSON.parse(localStorage.getItem(key)||'{}');return s&&typeof s==='object'&&!Array.isArray(s)?s:{};}catch(e){storageOK=false;return memory;}}
 function save(s){memory=s;try{localStorage.setItem(key,JSON.stringify(s));storageOK=true;}catch(e){storageOK=false;}render();}
